@@ -1,0 +1,151 @@
+<div class="table-responsive" id="content" #content *ngIf="isPdfLoaded">
+
+    <h1 data-pdfmake='{"style":"topHeading"}'>
+        Incident ID - {{getReportList.adwareOutputId}}
+    </h1>
+    <h1 data-pdfmake='{"style":"topHeading"}' style="font-size: 24px;">
+        ADWARE</h1>
+
+    <div>
+        <div class="center-content">
+            <div data-pdfmake='{"style":"h2HeadingTop"}'>
+                <span style="font-weight: bold;">About Adware</span>
+            </div>
+
+            <p data-pdfmake='{"style":"paragraph"}'>
+                Adware is software that displays advertisements &mdash; usually popups, though
+                often also a range of other formats including banners, injections, popunders, and more &mdash; as
+                users browse the web. Some adware installs as freestanding EXEs or APPs on Windows, MacOS, iOS and
+                Android. Other adware operates as browser plugins.
+            </p>
+
+            <p data-pdfmake='{"style":"paragraph"}'>
+                Rogue affiliates use adware to change the user experience. For users, adware means extra
+                ads. For advertisers, adware can be even worse. We focus especially on adware round-tripping and plugin
+                round-tripping, where an attacker watches user activity, waits for a user to
+                show interest in a given advertiser (often by visiting its site or searching for its name), then
+                invokes its affiliate link. Under standard measurement, this traffic looks valuable &mdash; it converts
+                at a high rate. </p>
+
+            <div data-pdfmake='{"style":"h2Heading"}'>
+                <span style="font-weight: bold;">Incident Overview</span>
+            </div>
+
+            <p data-pdfmake='{"style":"paragraph"}'>
+                We tested on a system with the adware <strong>{{getReportList.extensionName}}</strong>. When the user
+                navigated to <strong>{{getReportList.brand}}</strong>, the "Adware invoked based on the following
+                behaviour ({{getReportList.behaviour}}<span style="color: red;">**</span>)" an affiliate link with
+                parameters as shown below.
+            </p>
+
+            <div style="margin-top: 20px;">
+                <table style="width: 650px; border: 0; border-collapse: collapse; border-spacing: 0;"
+                    data-pdfmake='{"widths":[200,300]}'>
+
+                    <tr style="background-color:#2b2b2b;">
+                        <th colspan="2"
+                            style="padding:0; font-size:14px; text-align:center; color:#fff; background-color: #2b2b2b;">
+                            Click link parameters
+                        </th>
+                    </tr>
+                    <tr *ngFor="let item of paramList">
+                        <td data-pdfmake='{"style":"paramCell"}'>{{item.paramName}}</td>
+                        <td data-pdfmake='{"style":"paramCell"}'>{{item.paramValue}}</td>
+                    </tr>
+                </table>
+            </div>
+            <p data-pdfmake='{"style":"paragraph"}' style="padding:0; font-size:10px;color:red">
+                ** {{getReportList.behaviourDescription}}
+            </p>
+            <div id="redirectionSection" *ngIf="getReportList.extensionId !== 'TYPO' && getReportList.redirectionChain"
+                data-pdfmake='{"margin":[0,0,0,0]}'>
+                <div data-pdfmake='{"style":"h2Heading"}'>
+                    <span style="font-weight: bold;">Redirection Chain</span>
+                </div>
+                <p data-pdfmake='{"style":"paragraph"}'>
+                    This section extracts the chain of redirects that led to the affiliate link. Automated
+                    redirect extraction currently covers only HTTP 301 and 302 redirects. For other forms of
+                    redirect and for the adware control communications that originate traffic, please view the packet
+                    log in the dashboard.
+                </p>
+                <div style="margin-top: 20px;">
+                    <div *ngFor="let step of redirectSteps">
+                        <div style="margin-top: 20px; margin-bottom:20px;page-break-inside: avoid !important;
+                        break-inside: avoid !important;">
+                            <table border="0" style="width: 660px; border-collapse: collapse; margin-bottom: 20px;"
+                                data-pdfmake='{"widths":[100,400]}'>
+                                <tr style="background-color:#2b2b2b;">
+                                    <th colspan="2"
+                                        style="padding:0; font-size:14px; text-align:left; color:#fff; background-color: #2b2b2b;">
+                                        Step {{step.step}}
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td data-pdfmake='{"style":"tableCell"}'>Source</td>
+                                    <td data-pdfmake='{"style":"tableCell"}'>
+                                        <a [href]="step.originalSource" target="_blank"
+                                            style="color:#2b2b2b">{{step.source}}</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-pdfmake='{"style":"tableCellGray"}'>
+                                        Destination
+                                    </td>
+                                    <td data-pdfmake='{"style":"tableCellGray"}'>
+                                        <a [href]="step.originalDestination" target="_blank"
+                                            style="color:#2b2b2b">{{step.destination}}</a>
+
+                                </tr>
+                                <tr>
+                                    <td data-pdfmake='{"style":"tableCell"}'>
+                                        Cookies
+                                    </td>
+                                    <td data-pdfmake='{"style":"tableCell"}'>
+                                        {{step.cookies}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-pdfmake='{"style":"tableCellGray"}'>
+                                        Status
+                                    </td>
+                                    <td data-pdfmake='{"style":"tableCellGray"}'>
+                                        {{step.status_code}}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ⭐ HOME SCREENSHOT SECTION (GROUPED TOGETHER IN PDF) -->
+            <div id="homeScreenSection" style="margin-top: 20px;" *ngIf="getReportList.homescreenshot">
+                <div data-pdfmake='{"style":"h2Heading"}'>
+                    <span style="font-weight: bold;">Screenshots</span>
+                </div>
+
+                <div style="margin-top: 20px;font-size:12px;width:650px;">
+                    <h6 style="margin-top:10px;font-size:12px;">
+                        <span style="font-weight: bold;">Home Page</span>
+                    </h6>
+                    <img [src]="getReportList.homescreenshot"
+                        style="width:680px;max-height:600px;display:block;border:none;" />
+                </div>
+            </div>
+
+            <!-- ⭐ LANDING SECTION (GROUPED TOGETHER IN PDF) -->
+            <div id="landingSection" style="margin-top: 20px;" *ngIf="getReportList.landingScreenshot">
+                <h6 style="margin-top: 20px; font-size: 12px;">
+                    <span style="font-weight: bold;">Landing URL</span>
+                </h6>
+
+                <span style="display:block;font-size:12px;word-break: break-all;margin-bottom:10px;">
+                    {{getReportList.landingUrl}}
+                </span>
+
+                <img [src]="getReportList.landingScreenshot"
+                    style="width:680px;max-height:600px;display:block;border:none;" />
+            </div>
+        </div>
+    </div>
+</div>
