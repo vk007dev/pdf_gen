@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        h1 { color: #333; }
+        .table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .table th, .table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Invoice for {{CustomerName}}</h1>
+    <p>Date: {{Date}}</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each Items}}
+            <tr>
+                <td>{{Name}}</td>
+                <td>${{Price}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <h3 style="text-align: right; margin-top: 20px;">Total: ${{Total}}</h3>
+</body>
+</html>

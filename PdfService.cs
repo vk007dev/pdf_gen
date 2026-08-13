@@ -7,9 +7,6 @@ public class PdfService
 {
     public async Task<byte[]> GeneratePdfFromHtmlAsync(string htmlContent, string? baseUrl = null)
     {
-        var fetcher = new BrowserFetcher();
-        await fetcher.DownloadAsync();
-
         var launchOptions = new LaunchOptions
         {
             Headless = true,
